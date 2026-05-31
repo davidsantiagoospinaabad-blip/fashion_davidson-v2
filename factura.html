@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura de Ventas - FASHION DAVISON</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/estilos.css">
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <style>
+        /* ===== FACTURA STYLES ===== */
+        .factura-wrapper {
+            max-width: 1100px;
+            margin: 100px auto 60px;
+            padding: 0 20px;
+        }
+
+        .factura-header-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .factura-header-title h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--morado-neon), var(--azul-cyan));
+            -webkit-background-clip-: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .factura-header-title p {
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* === TABLA PRINCIPAL === */
+        .factura-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--gris-card);
+            border: 1px solid var(--borde-sutil);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px var(--glow-shadow);
+        }
+
+        .factura-table caption {
+            caption-side: top;
+            background: linear-gradient(135deg, var(--morado-neon), var(--azul-deep));
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            padding: 16px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .factura-table th, .factura-table td {
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 10px 14px;
+            color: var(--blanco-puro);
+            font-size: 0.85rem;
+            vertical-align: middle;
+        }
+
+        .factura-table th {
+            background: rgba(123, 97, 255, 0.08);
+            font-weight: 600;
+            color: var(--texto-secundario);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        /* === INPUTS === */
+        .factura-table input[type="text"],
+        .factura-table input[type="number"],
+        .factura-table select {
+            width: 100%;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: var(--blanco-puro);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .factura-table input[type="text"]:focus,
+        .factura-table input[type="number"]:focus,
+        .factura-table select:focus {
+            outline: none;
+            border-color: var(--morado-neon);
+            box-shadow: 0 0 8px rgba(123,97,255,0.4);
+            background: rgba(123,97,255,0.08);
+        }
+
+        .factura-table select {
+            cursor: pointer;
+        }
+
+        .factura-table select option {
+            background: var(--gris-oscuro);
+            color: var(--blanco-puro);
+        }
+
+        .factura-table input[readonly] {
+            border-color: rgba(0, 212, 255, 0.2);
+            color: var(--azul-cyan);
+            font-weight: 600;
+        }
+
+        /* === SECCIÓN ADICIONALES === */
+        .adicionales-cell {
+            text-align: center;
+            padding: 20px 10px !important;
+        }
+
+        .adicional-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .adicional-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid var(--borde-sutil);
+            transition: 0.3s;
+        }
+
+        .adicional-item:hover img {
+            border-color: var(--morado-neon);
+            box-shadow: 0 0 12px var(--glow-shadow);
+        }
+
+        .adicional-label {
+            font-size: 0.78rem;
+            color: var(--texto-secundario);
+            font-weight: 500;
+        }
+
+        /* Checkbox personalizado */
+        .check-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .check-wrap input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--morado-neon);
+            cursor: pointer;
+        }
+
+        /* === RADIO BUTTONS === */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--texto-secundario);
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .radio-option:hover { color: var(--blanco-puro); }
+
+        .radio-option input[type="radio"] {
+            accent-color: var(--azul-cyan);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* === SECCIÓN CABECERA LABELS === */
+        .section-header-row th {
+            background: linear-gradient(90deg, rgba(123,97,255,0.15), rgba(0,212,255,0.08)) !important;
+            color: var(--azul-cyan) !important;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            padding: 12px;
+        }
+
+        /* === TOTALES === */
+        .total-label {
+            color: var(--texto-secundario) !important;
+            font-weight: 600 !important;
+            text-align: right !important;
+        }
+
+        .total-value input {
+            color: var(--azul-cyan) !important;
+            font-weight: 700 !important;
+            font-size: 0.95rem !important;
+            border-color: rgba(0,212,255,0.3) !important;
+        }
+
+        .neto-value input {
+            color: #fff !important;
+            font-size: 1.1rem !important;
+            background: linear-gradient(90deg, rgba(123,97,255,0.2), rgba(0,212,255,0.1)) !important;
+            border-color: var(--morado-neon) !important;
+            font-weight: 800 !important;
+        }
+
+        /* === BOTONES FACTURA === */
+        .btn-borrar {
+            background: rgba(255,255,255,0.07) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            color: var(--texto-secundario) !important;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-borrar:hover {
+            background: rgba(255,80,80,0.15) !important;
+            border-color: rgba(255,80,80,0.4) !important;
+            color: #ff6b6b !important;
+        }
+
+        .btn-enviar {
+            background: linear-gradient(135deg, var(--morado-neon), var(--azul-deep)) !important;
+            border: none !important;
+            color: white !important;
+            border-radius: 50px;
+            padding: 10px 40px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: 0.4s;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(123,97,255,0.4);
+        }
+
+        .btn-enviar:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 8px 30px var(--glow-cyan);
+            filter: brightness(1.15);
+        }
+
+        /* === OBSERVACIONES === */
+        .obs-cell {
+            color: var(--texto-secundario);
+            font-size: 0.82rem;
+            font-style: italic;
+        }
+
+        /* === PRECIO HIGHLIGHT === */
+        .precio-cyan {
+            color: var(--azul-cyan);
+            font-weight: 700;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .factura-wrapper { margin-top: 80px; }
+            .factura-table th, .factura-table td { padding: 6px 8px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR (igual al proyecto) -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">FASHION DAVISON</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./catalogo.html">CATALOGO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="./factura.html">FACTURA</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contacto.html">CONTACTANOS</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            INICIA SESION
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li id="item-registro"><a class="dropdown-item" href="./fregister.html">REGISTRATE</a></li>
+                            <li id="item-ingreso"><a class="dropdown-item" href="./fingreso.html">INICIA SESION</a></li>
+                            <li id="btn-cerrar-sesion" style="display:none"><a class="dropdown-item" href="#">CERRAR SESION</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item ms-2">
+                        <a href="#" onclick="abrirCarrito(); return false;" class="nav-link position-relative" title="Mi carrito">
+                            <i class="bi bi-bag" style="font-size:1.2rem;"></i>
+                            <span id="carrito-badge" style="display:none;position:absolute;top:2px;right:-4px;background:var(--morado-neon,#7B61FF);color:#fff;border-radius:50%;width:18px;height:18px;font-size:.65rem;font-weight:700;line-height:18px;text-align:center;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="factura-wrapper">
+
+        <div class="factura-header-title fade-in">
+            <h1>FACTURA DE VENTAS</h1>
+            <p>FASHION DAVISON — TIENDA DE ROPA ONLINE</p>
+        </div>
+
+        <form action="">
+            <table class="factura-table">
+                <caption>&#128722; ORDEN DE COMPRA</caption>
+
+                <!-- ======== DATOS DEL CLIENTE ======== -->
+                <tr>
+                    <th>Nombre</th>
+                    <td><input type="text" id="nom_cliente" placeholder="Nombre completo" required></td>
+                    <th>Tipo de Documento</th>
+                    <td>
+                        <select id="tp_doc">
+                            <option value="CC">CC — Cédula de Ciudadanía</option>
+                            <option value="PPT">PPT — Permiso Protección</option>
+                            <option value="TI">TI — Tarjeta de Identidad</option>
+                            <option value="CE">CE — Cédula Extranjería</option>
+                        </select>
+                    </td>
+                    <th>Numero de Documento</th>
+                    <td><input type="text" id="num_doc" placeholder="Número de documento"></td>
+                </tr>
+                <tr>
+                    <th>Dirección de Envío</th>
+                    <td><input type="text" id="dir" placeholder="Calle, Carrera, Barrio..."></td>
+                    <th>Teléfono</th>
+                    <td><input type="text" id="tel" placeholder="3XX XXX XXXX"></td>
+                    <th>Asesor / Empleado</th>
+                    <td><input type="text" id="emp" placeholder="Nombre del asesor"></td>
+                </tr>
+
+                <!-- ======== ENCABEZADO DETALLE ======== -->
+                <tr class="section-header-row">
+                    <th>REFERENCIA</th>
+                    <th colspan="2">DESCRIPCIÓN DEL PRODUCTO</th>
+                    <th>CANTIDAD</th>
+                    <th>VALOR UNITARIO</th>
+                    <th>SUBTOTAL</th>
+                </tr>
+
+                <!-- ======== ÍTEM 1 ======== -->
+                <tr>
+                    <td>
+                        <select id="prod1" onchange="calcular();">
+                            <option value="">— Seleccionar producto —</option>
+                            <option value="480000">Sheval T-Shirt Oversized</option>
+                            <option value="720000">Buzo Spergiuro Clemont</option>
+                            <option value="250000">Nike Air Max Excee</option>
+                            <option value="400000">AC Milan x Slam Jam Puma</option>
+                            <option value="980000">Hoodie Signature Gold Edition</option>
+                        </select>
+                    </td>
+                    <td colspan="2"><input type="text" id="desc01" readonly placeholder="Descripción automática"></td>
+                    <td><input type="number" id="cant01" min="0" value="0" onchange="calcular();"></td>
+                    <td><input type="number" id="vau01" readonly></td>
+                    <td><input type="text" id="vat01" readonly></td>
+                </tr>
+
+                <!-- ======== ÍTEM 2 ======== -->
+                <tr>
+                    <td>
+                        <select id="prod2" onchange="calcular();">
+                            <option value="">— Seleccionar producto —</option>
+                            <option value="480000">Sheval T-Shirt Oversized</option>
+                            <option value="720000">Buzo Spergiuro Clemont</option>
+                            <option value="250000">Nike Air Max Excee</option>
+                            <option value="400000">AC Milan x Slam Jam Puma</option>
+                            <option value="980000">Hoodie Signature Gold Edition</option>
+                        </select>
+                    </td>
+                    <td colspan="2"><input type="text" id="desc02" readonly placeholder="Descripción automática"></td>
+                    <td><input type="number" id="cant02" min="0" value="0" onchange="calcular();"></td>
+                    <td><input type="number" id="vau02" readonly></td>
+                    <td><input type="text" id="vat02" readonly></td>
+                </tr>
+
+                <!-- ======== ÍTEM 3 ======== -->
+                <tr>
+                    <td>
+                        <select id="prod3" onchange="calcular();">
+                            <option value="">— Seleccionar producto —</option>
+                            <option value="480000">Sheval T-Shirt Oversized</option>
+                            <option value="720000">Buzo Spergiuro Clemont</option>
+                            <option value="250000">Nike Air Max Excee</option>
+                            <option value="400000">AC Milan x Slam Jam Puma</option>
+                            <option value="980000">Hoodie Signature Gold Edition</option>
+                        </select>
+                    </td>
+                    <td colspan="2"><input type="text" id="desc03" readonly placeholder="Descripción automática"></td>
+                    <td><input type="number" id="cant03" min="0" value="0" onchange="calcular();"></td>
+                    <td><input type="number" id="vau03" readonly></td>
+                    <td><input type="text" id="vat03" readonly></td>
+                </tr>
+
+                <!-- ======== ADICIONALES ======== -->
+                <tr>
+                    <th colspan="6" class="section-header-row" style="text-align:center; padding:12px; letter-spacing:2px;">
+                        ✦ ADICIONALES / ACCESORIOS ✦
+                    </th>
+                </tr>
+                <tr>
+                    <td colspan="2" class="adicionales-cell">
+                        <div class="adicional-item">
+                            <img src="https://monastery.com.co/cdn/shop/files/zephyr-cap-unisex-black-u-5539501.jpg?v=1773431543" alt="Gorra">
+                            <div class="check-wrap">
+                                <input type="checkbox" id="check1" onchange="calcular();">
+                                <span class="adicional-label">GORRA ZEPHYR — $385.000</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td colspan="2" class="adicionales-cell">
+                        <div class="adicional-item">
+                            <img src="https://clemont.co/cdn/shop/files/bolso-immensita-negro-clemont-7187925.jpg?v=1772100377&width=1000" alt="Bolso">
+                            <div class="check-wrap">
+                                <input type="checkbox" id="check2" onchange="calcular();">
+                                <span class="adicional-label">BOLSO IMMENSITA — $965.000</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td colspan="2" class="adicionales-cell">
+                        <div class="adicional-item">
+                            <img src="https://www.sportline.com.co/media/catalog/product/u/n/un0027-001-frontf1-001.jpeg?optimize=medium&bg-color=255,255,255&fit=bounds&height=&width=&canvas=:" alt="Calcetines">
+                            <div class="check-wrap">
+                                <input type="checkbox" id="check3" onchange="calcular();">
+                                <span class="adicional-label">MEDIAS NIKE PACK — $85.000</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- ======== TOTAL ADICIONALES ======== -->
+                <tr>
+                    <th colspan="4" style="text-align:right; color: var(--texto-secundario);">TOTAL ADICIONALES</th>
+                    <td colspan="2" class="total-value">
+                        <input type="number" id="adic0" readonly value="0">
+                    </td>
+                </tr>
+
+                <!-- ======== FORMA DE PAGO + SUBTOTAL ======== -->
+                <tr>
+                    <th colspan="2" style="text-align:center;">FORMA DE PAGO</th>
+                    <td colspan="2">
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="fp" id="radio1" value="Efectivo" onchange="calcular();">
+                                <span>💵 Efectivo (10% descuento)</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="fp" id="radio2" value="Nequi" onchange="calcular();">
+                                <span>📱 Nequi / Daviplata</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="fp" id="radio3" value="TjCredito" onchange="calcular();">
+                                <span>💳 Tarjeta de Crédito</span>
+                            </label>
+                        </div>
+                    </td>
+                    <th class="total-label">SUBTOTAL</th>
+                    <td class="total-value"><input type="text" id="subt" readonly value="0"></td>
+                </tr>
+
+                <!-- ======== IVA ======== -->
+                <tr>
+                    <td colspan="4" rowspan="3" class="obs-cell" style="padding:18px;">
+                        ✦ OBSERVACIONES: Revise su pedido antes de finalizar la compra.<br>
+                        El tiempo de despacho es de 1 a 3 días hábiles. ¡Gracias por comprar en FASHION DAVISON! 🛍️👕👟
+                    </td>
+                    <th class="total-label">IVA (19%)</th>
+                    <td class="total-value"><input type="text" id="iva" readonly value="0"></td>
+                </tr>
+
+                <!-- ======== DESCUENTO ======== -->
+                <tr>
+                    <th class="total-label">DESCUENTO</th>
+                    <td class="total-value"><input type="text" id="descuento" readonly value="0"></td>
+                </tr>
+
+                <!-- ======== NETO ======== -->
+                <tr>
+                    <th class="total-label" style="color: var(--azul-cyan) !important;">NETO A PAGAR</th>
+                    <td class="neto-value"><input type="text" id="neto" readonly value="0"></td>
+                </tr>
+
+                <!-- ======== BOTONES ======== -->
+                <tr>
+                    <td colspan="2" style="text-align:center; padding:20px;">
+                        <input type="reset" class="btn-borrar" value="🗑️  BORRAR" onclick="limpiar();">
+                    </td>
+                    <td colspan="4" style="text-align:center; padding:20px;">
+                        <input type="submit" class="btn-enviar" value="✦  CONFIRMAR ORDEN  ✦" onclick="confirmarPedido(); return false;">
+                    </td>
+                </tr>
+
+            </table>
+        </form>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/storage.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        // Mapa de productos: valor => {desc, marca}
+        const productos = {
+            "480000": { desc: "Sheval T-Shirt Oversized Men White — Monastery", marca: "Monastery" },
+            "720000": { desc: "Buzo Masculino Spergiuro Gris Oscuro — Clemont", marca: "Clemont" },
+            "250000": { desc: "Nike Air Max Excee — Zapatillas Deportivas", marca: "Nike" },
+            "400000": { desc: "AC Milan x Slam Jam Chaqueta — Puma", marca: "Puma" },
+            "980000": { desc: "Hoodie Signature Gold Edition Oversized — Monastery", marca: "Monastery" }
+        };
+
+        function getProducto(selectId, descId, vauId, vatId, cantId) {
+            const sel = document.getElementById(selectId);
+            const val = sel.options[sel.selectedIndex].value;
+            if (!val) {
+                document.getElementById(descId).value = "";
+                document.getElementById(vauId).value = 0;
+                document.getElementById(vatId).value = 0;
+                return 0;
+            }
+            const prod = productos[val];
+            document.getElementById(descId).value = prod ? prod.desc : "";
+            document.getElementById(vauId).value = parseFloat(val);
+            const cant = parseFloat(document.getElementById(cantId).value) || 0;
+            const sub = parseFloat(val) * cant;
+            document.getElementById(vatId).value = sub.toFixed(0);
+            return sub;
+        }
+
+        function fmt(n) {
+            return Math.round(n).toLocaleString('es-CO');
+        }
+
+        function calcular() {
+            const sub1 = getProducto('prod1', 'desc01', 'vau01', 'vat01', 'cant01');
+            const sub2 = getProducto('prod2', 'desc02', 'vau02', 'vat02', 'cant02');
+            const sub3 = getProducto('prod3', 'desc03', 'vau03', 'vat03', 'cant03');
+
+            // Adicionales
+            let totalAdic = 0;
+            if (document.getElementById('check1').checked) totalAdic += 385000;
+            if (document.getElementById('check2').checked) totalAdic += 965000;
+            if (document.getElementById('check3').checked) totalAdic += 85000;
+            document.getElementById('adic0').value = totalAdic;
+
+            const subtotal = sub1 + sub2 + sub3 + totalAdic;
+            document.getElementById('subt').value = fmt(subtotal);
+
+            const iva = subtotal * 0.19;
+            document.getElementById('iva').value = fmt(iva);
+
+            // Descuento: 10% en efectivo
+            let descuento = 0;
+            if (document.getElementById('radio1').checked) {
+                descuento = subtotal * 0.10;
+            }
+            document.getElementById('descuento').value = fmt(descuento);
+
+            const neto = subtotal + iva - descuento;
+            document.getElementById('neto').value = fmt(neto);
+        }
+
+        function limpiar() {
+            // Resetear selects
+            ['prod1','prod2','prod3'].forEach(id => {
+                document.getElementById(id).selectedIndex = 0;
+            });
+            // Resetear campos de texto/numero
+            ['desc01','vau01','vat01','cant01',
+             'desc02','vau02','vat02','cant02',
+             'desc03','vau03','vat03','cant03'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            ['check1','check2','check3'].forEach(id => {
+                document.getElementById(id).checked = false;
+            });
+            ['radio1','radio2','radio3'].forEach(id => {
+                document.getElementById(id).checked = false;
+            });
+            ['adic0','subt','iva','descuento','neto'].forEach(id => {
+                document.getElementById(id).value = 0;
+            });
+        }
+
+        function confirmarPedido() {
+            const nombre = document.getElementById('nom_cliente').value.trim();
+            const neto = document.getElementById('neto').value;
+
+            if (!nombre) {
+                swal("¡Atención!", "Por favor ingresa el nombre del cliente.", "warning");
+                return;
+            }
+            if (!neto || neto === '0') {
+                swal("¡Carrito vacío!", "Debes seleccionar al menos un producto.", "info");
+                return;
+            }
+
+            swal({
+                title: "¡Orden Confirmada! ✦",
+                text: `Estimado/a ${nombre}, tu pedido por $${neto} COP está en proceso.\n¡Gracias por comprar en FASHION DAVISON! 🛍️`,
+                icon: "success",
+                button: "ACEPTAR",
+            });
+        }
+
+    </script>
+
+    <script>
+    /* ── localStorage: pre-llenar datos y guardar historial ── */
+    document.addEventListener('DOMContentLoaded', () => {
+        // Pre-llenar nombre del cliente si hay sesión
+        const usuario = Sesion.actual();
+        if (usuario) {
+            const nomInput = document.getElementById('nom_cliente');
+            if (nomInput && !nomInput.value) nomInput.value = usuario.nombre;
+        }
+
+        // Pre-cargar productos del carrito en los selectores
+        const items = Carrito.obtener();
+        if (items.length > 0) {
+            ['prod1','prod2','prod3'].forEach((selId, idx) => {
+                if (!items[idx]) return;
+                const sel = document.getElementById(selId);
+                if (!sel) return;
+                const precio = parseInt(items[idx].precio.replace(/\D/g, ''), 10);
+                // Buscar opción con ese valor
+                for (let i = 0; i < sel.options.length; i++) {
+                    if (sel.options[i].value == precio) {
+                        sel.selectedIndex = i;
+                        const cantId = selId.replace('prod', 'cant0');
+                        const cantEl = document.getElementById(cantId);
+                        if (cantEl) cantEl.value = items[idx].cantidad;
+                        break;
+                    }
+                }
+            });
+            calcular();
+        }
+    });
+
+    /* Sobrescribir confirmarPedido para guardar en historial */
+    const _confirmarOriginal = typeof confirmarPedido !== 'undefined' ? confirmarPedido : null;
+    function confirmarPedido() {
+        const nombre = document.getElementById('nom_cliente').value.trim();
+        const neto   = document.getElementById('neto').value;
+
+        if (!nombre) {
+            swal("¡Atención!", "Por favor ingresa el nombre del cliente.", "warning");
+            return;
+        }
+        if (!neto || neto === '0') {
+            swal("¡Carrito vacío!", "Debes seleccionar al menos un producto.", "info");
+            return;
+        }
+
+        // Guardar en historial
+        Historial.guardar({
+            cliente: nombre,
+            total: neto,
+            items: Carrito.obtener(),
+        });
+
+        // Vaciar carrito después de confirmar
+        Carrito.vaciar();
+
+        swal({
+            title: "¡Orden Confirmada! ✦",
+            text: `Estimado/a ${nombre}, tu pedido por $${neto} COP está en proceso.\n¡Gracias por comprar en FASHION DAVISON! 🛍️`,
+            icon: "success",
+            button: "ACEPTAR",
+        });
+    }
+    </script>
+
+</body>
+</html>

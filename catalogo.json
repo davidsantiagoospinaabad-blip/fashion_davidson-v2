@@ -1,0 +1,125 @@
+
+{
+  "productos": [
+    {
+      "id": "MON-001",
+      "marca": "Monastery",
+      "nombre": "SHEVAL T-SHIRT OVERSIZED MEN WHITE",
+      "precio": "$480.000",
+      "badge": "NUEVO",
+      "badge_color": "var(--morado-brillante)",
+      "imagen": "https://monastery.com.co/cdn/shop/files/sheval-t-shirt-oversized-men-white-6732532.jpg?v=1773421522",
+      "categoria": "Camiseta"
+    },
+    {
+      "id": "CLE-001",
+      "marca": "Clemont",
+      "nombre": "BUZO MASCULINO SPERGIURO GRIS OSCURO",
+      "precio": "$720.000",
+      "badge": "",
+      "badge_color": "",
+      "imagen": "https://clemont.co/cdn/shop/files/buzo-spergiuro-gris-oscuro-masculino-clemont-5283664.png?v=1772249950&width=1000",
+      "categoria": "Buzo"
+    },
+    {
+      "id": "NIK-001",
+      "marca": "Nike",
+      "nombre": "Nike Air Max Excee",
+      "precio": "$250.000",
+      "badge": "OFERTA",
+      "badge_color": "var(--azul-cyan)",
+      "imagen": "https://nikeco.vtexassets.com/arquivos/ids/1004371-500-500?v=639087689082970000",
+      "categoria": "Zapatillas"
+    },
+    {
+      "id": "PUM-001",
+      "marca": "Puma",
+      "nombre": "AC Milan x Slam Jam",
+      "precio": "$400.000",
+      "badge": "",
+      "badge_color": "",
+      "imagen": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/787642/05/mod01/fnd/PNA/fmt/png/Chamarra-AC-Milan-x-Slam-Jam-para-hombre",
+      "categoria": "Chaqueta"
+    },
+    {
+      "id": "MON-002",
+      "marca": "Monastery",
+      "nombre": "ZEPHYR CAP UNISEX BLACK",
+      "precio": "$385.000",
+      "badge": "",
+      "badge_color": "",
+      "imagen": "https://monastery.com.co/cdn/shop/files/zephyr-cap-unisex-black-u-5539501.jpg?v=1773431543",
+      "categoria": "Accesorios"
+    },
+    {
+      "id": "CLE-002",
+      "marca": "Clemont",
+      "nombre": "BOLSO IMMENSITA NEGRO CLEMONT",
+      "precio": "$965.000",
+      "badge": "",
+      "badge_color": "",
+      "imagen": "https://clemont.co/cdn/shop/files/bolso-immensita-negro-clemont-7187925.jpg?v=1772100377&width=1000",
+      "categoria": "Accesorios"
+    },
+    {
+      "id": "MON-003",
+      "marca": "Monastery",
+      "nombre": "HOODIE SIGNATURE GOLD EDITION",
+      "precio": "$980.000",
+      "badge": "EXCLUSIVO",
+      "badge_color": "var(--morado-brillante)",
+      "imagen": "https://monastery.com.co/cdn/shop/files/buraq-hoodie-men-black-9975619.jpg?v=1773424001&width=2048",
+      "categoria": "Hoodie"
+    },
+    {
+      "id": "PUM-002",
+      "marca": "Puma",
+      "nombre": "PUMA SUEDE XL PREMIUM",
+      "precio": "$890.000",
+      "badge": "NUEVO",
+      "badge_color": "var(--azul-cyan)",
+      "imagen": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/395205/01/sv01/fnd/PNA/fmt/png/Suede-XL-Sneakers",
+      "categoria": "Zapatillas"
+    },
+    {
+      "id": "NIK-002",
+      "marca": "Nike",
+      "nombre": "NIKE TECH FLEECE WINDRUNNER",
+      "precio": "$850.000",
+      "badge": "",
+      "badge_color": "",
+      "imagen": "https://www.labarcashop.com/cdn/shop/files/NIKE-FB7921-060.jpg?v=1725571176",
+      "categoria": "Chaqueta"
+    },
+    {
+      "id": "CLE-003",
+      "marca": "Clemont",
+      "nombre": "CLEMONT SANCTUM VARSITY JACKET",
+      "precio": "$1.650.000",
+      "badge": "LIMITADO",
+      "badge_color": "var(--morado-brillante)",
+      "imagen": "https://clemont.co/cdn/shop/files/chaqueta-hombre-amuleto-negro-clemont-1785735.jpg?v=1778696681&width=2048",
+      "categoria": "Chaqueta"
+    },
+    {
+      "id": "NIK-003",
+      "marca": "Nike",
+      "nombre": "AIR JORDAN 1 RETRO HIGH OG CHICAGO",
+      "precio": "$2.200.000",
+      "badge": "ICONO",
+      "badge_color": "var(--azul-cyan)",
+      "imagen": "https://nikeco.vtexassets.com/arquivos/ids/915694-800-auto?v=638983842904670000&width=800&height=auto&aspect=true",
+      "categoria": "Zapatillas"
+    },
+    {
+      "id": "MON-004",
+      "marca": "Monastery",
+      "nombre": "SILK SET OVERSIZE SOLEIL BLACK SAFARI",
+      "precio": "$2.850.000",
+      "badge": "BESTSELLER",
+      "badge_color": "var(--morado-brillante)",
+      "imagen": "https://www.silidubai.com/cdn/shop/files/Sin_titulo-1.jpg?v=1764254611&width=1080 ",
+      "categoria": "Conjunto"
+    }
+  ]
+}

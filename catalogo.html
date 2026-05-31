@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATALOGO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a1124a3708.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="../static/css/estilos.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">FASHION DAVISON</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../index.html">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./catalogo.html">CATALOGO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contacto.html">CONTACTANOS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./factura.html">FACTURA</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            INICIA SESION
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li id="item-registro"><a class="dropdown-item" href="./fregister.html">REGISTRATE</a></li>
+                            <li id="item-ingreso"><a class="dropdown-item" href="./fingreso.html">INICIA SESION</a></li>
+                            <li id="btn-cerrar-sesion" style="display:none"><a class="dropdown-item" href="#">CERRAR SESION</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item ms-2">
+                        <a href="#" onclick="abrirCarrito(); return false;" class="nav-link position-relative" title="Mi carrito">
+                            <i class="bi bi-bag" style="font-size:1.2rem;"></i>
+                            <span id="carrito-badge" style="display:none;position:absolute;top:2px;right:-4px;background:var(--morado-neon,#7B61FF);color:#fff;border-radius:50%;width:18px;height:18px;font-size:.65rem;font-weight:700;line-height:18px;text-align:center;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5 py-5">
+        <div class="row mb-5 text-center">
+            <div class="col-12">
+                <h1 class="display-4 mb-3" style="text-transform: uppercase; letter-spacing: 4px;">
+                    Catálogo <span style="color: var(--azul-cyan);">2026</span>
+                </h1>
+                <p style="color: var(--texto-secundario);">Colección Exclusiva - Fashion Davison Original</p>
+                <hr style="width: 80px; margin: auto; border: 2px solid var(--morado-neon); opacity: 1;">
+            </div>
+        </div>
+
+        <!-- FILTROS POR MARCA -->
+        <div class="row mb-4 justify-content-center">
+            <div class="col-12 text-center" id="filtros-container">
+                <button class="btn btn-filtro me-2 mb-2 activo" onclick="filtrar('todos')">TODOS</button>
+                <!-- Los botones de marca se generan desde el JSON -->
+            </div>
+        </div>
+
+        <!-- GUÍA DE TALLAS -->
+        <div class="row mb-5 justify-content-center">
+            <div class="col-12 col-lg-10">
+                <div class="card-oferta" style="padding: 30px; border: 1px solid var(--azul-cyan); background: rgba(28, 31, 43, 0.8);">
+                    <h3 class="text-center mb-4" style="color: var(--azul-cyan); text-transform: uppercase; letter-spacing: 2px;">
+                        <i class="bi bi-rulers me-2"></i>Guía de Tallas (CM)
+                    </h3>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover" style="background: transparent; border-collapse: separate; border-spacing: 0 10px;">
+                            <thead>
+                                <tr style="color: var(--morado-neon); border-bottom: 2px solid var(--morado-neon);">
+                                    <th scope="col">Talla</th>
+                                    <th scope="col">Pecho (cm)</th>
+                                    <th scope="col">Cintura (cm)</th>
+                                    <th scope="col">Cadera (cm)</th>
+                                    <th scope="col">Largo Total</th>
+                                </tr>
+                            </thead>
+                            <tbody style="border-top: none;">
+                                <tr style="background: rgba(255, 255, 255, 0.03);">
+                                    <td style="font-weight: bold; color: var(--azul-cyan);">S</td>
+                                    <td>90 - 95</td><td>75 - 80</td><td>92 - 97</td><td>68</td>
+                                </tr>
+                                <tr style="background: rgba(255, 255, 255, 0.03);">
+                                    <td style="font-weight: bold; color: var(--azul-cyan);">M</td>
+                                    <td>96 - 101</td><td>81 - 86</td><td>98 - 103</td><td>70</td>
+                                </tr>
+                                <tr style="background: rgba(255, 255, 255, 0.03);">
+                                    <td style="font-weight: bold; color: var(--azul-cyan);">L</td>
+                                    <td>102 - 107</td><td>87 - 92</td><td>104 - 109</td><td>72</td>
+                                </tr>
+                                <tr style="background: rgba(255, 255, 255, 0.03);">
+                                    <td style="font-weight: bold; color: var(--azul-cyan);">XL</td>
+                                    <td>108 - 113</td><td>93 - 98</td><td>110 - 115</td><td>74</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-center mt-3" style="font-size: 0.85rem; color: var(--texto-secundario);">
+                        * Las medidas son aproximadas. Si estás entre dos tallas, te recomendamos elegir la más grande para un estilo Over-Size.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRID DE PRODUCTOS (generado por JS desde el JSON) -->
+        <div class="row g-4" id="productos-grid">
+            <!-- Las tarjetas se insertan aquí automáticamente -->
+        </div>
+    </main>
+
+    <footer class="text-center mt-5 p-4 bg-dark text-white">
+        <p>© 2026 Fashion Davidson</p>
+        <p>Síguenos en redes sociales</p>
+        <i class="bi bi-facebook">abad19_</i>
+        <i class="bi bi-instagram">abad19_</i>
+        <i class="bi bi-whatsapp">3115945973</i>
+    </footer>
+
+    <script src="../js/storage.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let todosLosProductos = [];
+
+        // ── 1. Cargar el JSON ──────────────────────────────────────────
+        fetch('../static/js/catalogo.json')
+            .then(res => res.json())
+            .then(data => {
+                todosLosProductos = data.productos;
+                generarFiltros(todosLosProductos);
+                renderProductos(todosLosProductos);
+            })
+            .catch(err => console.error('Error al cargar el catálogo:', err));
+
+        // ── 2. Crear botones de filtro por marca ───────────────────────
+        function generarFiltros(productos) {
+            const marcas = [...new Set(productos.map(p => p.marca))];
+            const contenedor = document.getElementById('filtros-container');
+            marcas.forEach(marca => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-filtro me-2 mb-2';
+                btn.textContent = marca.toUpperCase();
+                btn.onclick = () => filtrar(marca);
+                contenedor.appendChild(btn);
+            });
+        }
+
+        // ── 3. Filtrar productos ───────────────────────────────────────
+        function filtrar(marca) {
+            // Resaltar botón activo
+            document.querySelectorAll('.btn-filtro').forEach(b => b.classList.remove('activo'));
+            event.target.classList.add('activo');
+
+            const filtrados = marca === 'todos'
+                ? todosLosProductos
+                : todosLosProductos.filter(p => p.marca === marca);
+            renderProductos(filtrados);
+        }
+
+        // ── 4. Renderizar las tarjetas en el grid ──────────────────────
+        function renderProductos(productos) {
+            const grid = document.getElementById('productos-grid');
+            grid.innerHTML = '';
+
+            if (productos.length === 0) {
+                grid.innerHTML = '<p class="text-center" style="color:var(--texto-secundario)">No hay productos disponibles.</p>';
+                return;
+            }
+
+            productos.forEach(p => {
+                const badgeHTML = p.badge
+                    ? `<span class="badge" style="position:absolute;top:15px;right:15px;background:${p.badge_color};color:${p.badge_color === 'var(--azul-cyan)' ? '#000' : '#fff'};z-index:10;">${p.badge}</span>`
+                    : '';
+
+                const col = document.createElement('div');
+                col.className = 'col-12 col-md-6 col-lg-4 fade-in';
+                col.innerHTML = `
+                    <div class="card-producto h-100">
+                        ${badgeHTML}
+                        <img src="${p.imagen}" alt="${p.nombre}"
+                             onerror="this.src='https://via.placeholder.com/400x320/1c1f2b/7B61FF?text=${encodeURIComponent(p.marca)}'">
+                        <div class="info">
+                            <small style="color:var(--morado-neon);font-weight:600;letter-spacing:1px;">${p.marca.toUpperCase()}</small>
+                            <h3 class="h5 mt-1">${p.nombre}</h3>
+                            <p class="precio">${p.precio}</p>
+                            <button class="btn w-100 mt-2"
+                                    onclick="Carrito.agregar({id:'${p.id}',nombre:encodeURIComponent('${p.nombre}'),precio:'${p.precio}',imagen:'${p.imagen}',marca:'${p.marca}'})">
+                                <i class="bi bi-cart-plus me-2"></i>Añadir
+                            </button>
+                        </div>
+                    </div>`;
+                grid.appendChild(col);
+            });
+        }
+    </script>
+
+    <style>
+        /* Botones de filtro */
+        .btn-filtro {
+            background: transparent !important;
+            border: 1px solid var(--morado-neon) !important;
+            color: var(--texto-secundario) !important;
+            border-radius: 50px;
+            padding: 8px 24px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            transition: 0.3s all;
+        }
+        .btn-filtro:hover,
+        .btn-filtro.activo {
+            background: linear-gradient(135deg, var(--morado-neon), var(--azul-cyan)) !important;
+            color: #fff !important;
+            box-shadow: 0 0 15px var(--glow-shadow);
+        }
+        /* Precio en tarjeta */
+        .card-producto .precio {
+            color: var(--azul-cyan);
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--glow-cyan);
+        }
+    </style>
+</body>
+</html>
